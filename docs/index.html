@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><title>Hunt3RsBOT — Browser Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#101015;--panel:#181820;--line:#30303c;--muted:#a2a2b2;--text:#f0eff6;--accent:#a970ff;--green:#5cdb9b;--red:#ff8888}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#211833 0,transparent 46%),var(--bg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}main{max-width:1200px;margin:auto;padding:28px 22px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:13px}.logo{background:#9146ff;border-radius:14px;width:48px;height:48px;display:grid;place-items:center;font-weight:900;font-size:23px;color:white;box-shadow:0 8px 28px #9146ff30}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:17px;margin-bottom:12px}.sub,small,.hint{color:var(--muted)}.status{border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:650;white-space:nowrap}.status[data-kind=online]{color:var(--green);border-color:#386f55}.status[data-kind=busy]{color:#f1c576}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}.metric strong{display:block;font-size:34px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-1px}.metric:first-child strong{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.wide{grid-column:1/-1}label{display:block;color:#c8c7d2;margin:13px 0 5px;font-size:13px;font-weight:600}input:not([type=checkbox]),textarea{width:100%;background:#101016;border:1px solid #393945;border-radius:8px;padding:10px 12px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:140px;font:12px/1.6 ui-monospace,Consolas,monospace}button{border:1px solid #3c3c49;background:#252530;color:var(--text);border-radius:8px;padding:9px 13px;font:600 13px system-ui;cursor:pointer}button:hover:not(:disabled){filter:brightness(1.17)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#9146ff;border-color:#9146ff;color:white}.danger{color:#ff9898}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}.row>*{min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check{display:flex;gap:9px;align-items:start;font-weight:400;line-height:1.5}.check input{margin-top:4px;accent-color:#9146ff}.account{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#111117;border-radius:10px;padding:12px;flex-wrap:wrap}.account strong{color:#c5a5ff}.notice{font-size:12px;color:var(--muted);margin-top:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}td:last-child{font-variant-numeric:tabular-nums}tr:last-child td{border:0}#top td:last-child{text-align:right;color:#d6bbff}#logs{height:240px;overflow:auto;background:#0b0b10;border:1px solid #252530;border-radius:9px;padding:12px;font:12px/1.65 ui-monospace,Consolas,monospace}.log{overflow-wrap:anywhere;color:#b4b4c4}.log.ok{color:var(--green)}.log.warn{color:#eac274}.log.error{color:var(--red)}.log.out{color:#c5a5ff}.log.in{color:#8ebcff}.result{min-height:40px;background:#111117;border-radius:8px;padding:10px;margin-top:10px;overflow-wrap:anywhere}details{margin-top:14px}summary{cursor:pointer;color:#c8c7d2}footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}a{color:#c5a5ff}button:focus-visible,a:focus-visible{outline:2px solid #c5a5ff;outline-offset:3px}@media(max-width:760px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.stats{gap:7px}.metric{padding:11px}.metric strong{font-size:25px}.metric small{font-size:11px}header{gap:8px}h1{font-size:19px}.logo{width:38px;height:38px}.status{font-size:11px;padding:5px 8px}.panel{padding:14px}}
+</style></head><body><main>
+<header><div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>Hunt3RsBOT</h1><p class="sub">Browser Edition · v1.0</p></div></div><span id="status" class="status" role="status">Не авторизовано</span></header>
+<section class="stats" aria-label="Статистика"><div class="metric"><small>Унікальних глядачів</small><strong id="unique">0</strong></div><div class="metric"><small>Усього запитань</small><strong id="total">0</strong></div><div class="metric"><small>Повторних</small><strong id="repeat">0</strong></div></section>
+<div class="grid"><div class="stack">
+<section class="panel"><h2>Підключення до Twitch</h2><div class="account"><strong id="account">Не авторизовано</strong><button id="auth" class="primary">Увійти через Twitch</button><button id="logout">Вийти</button></div>
+<details><summary>Ручне підключення через OAuth-токен</summary><label for="token">Токен акаунта бота</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="oauth:…"><button id="manual" style="margin-top:8px">Перевірити токен</button><p class="notice">Тільки власний токен з chat:read і chat:edit. Токен не зберігається на диску.</p></details>
+<label for="channels">Канали (логіни через кому)</label><input id="channels" placeholder="channel_one, channel_two" spellcheck="false">
+<label class="check"><input type="checkbox" id="consent">Маю дозвіл на автоматичні відповіді в зазначених чатах.</label>
+<div class="row"><button class="primary" id="start" disabled>▶ Запустити</button><button id="stop" disabled>■ Зупинити</button></div><p id="connectionInfo" class="notice">Немає підключених каналів</p><p class="notice">Тримай вкладку відкритою. OAuth працює на зареєстрованому HTTPS URL або localhost. Відповіді надсилаються від акаунта, яким ти увійшов.</p></section>
+<section class="panel"><h2>Налаштування лічильника</h2><div class="fields"><div><label for="baseline">Початкове число</label><input id="baseline" type="number" min="0" max="1000000000"></div><div><label for="cooldown">Cooldown на користувача, с</label><input id="cooldown" type="number" min="0" max="3600"></div><div><label for="min">Мінімальний %</label><input id="min" type="number" min="0" max="100"></div><div><label for="max">Максимальний %</label><input id="max" type="number" min="0" max="100"></div></div><p class="notice">Початкове число додається до унікальних і загальних запитань. Наприклад, 163 + нові користувачі. Старі автори невідомі й не потрапляють у топ. Повтори рахуються навіть під час cooldown.</p><div class="row"><button id="save" class="primary">Зберегти налаштування</button></div></section>
+<section class="panel"><h2>Топ-5 користувачів</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Користувач</th><th>Запитань</th></tr></thead><tbody id="top"></tbody></table></div><p class="notice">Унікальність за Twitch User ID, спільна статистика для всіх каналів.</p><div class="row"><button id="export">Експорт JSON</button><button id="import">Імпорт JSON</button><button class="danger" id="reset">Скинути</button><input type="file" id="file" accept=".json,application/json" hidden></div></section></div>
+<div class="stack"><section class="panel"><h2>Тригери та відповіді</h2><label for="patterns">Регулярні вирази — один на рядок, без /…/</label><textarea id="patterns" rows="8" spellcheck="false"></textarea><label for="replies">Варіанти відповідей — один на рядок</label><textarea id="replies" rows="9" spellcheck="false"></textarea><p class="notice">Змінні: {user}, {progress}, {remaining}, {unique}, {total}, {repeats}, {count}.</p><label for="suffix">Фраза наприкінці</label><input id="suffix"><div class="row"><button id="defaults">Стандартні шаблони</button></div><label for="testText">Тест без надсилання в Twitch</label><input id="testText" value="скільки %?"><div class="row"><button id="preview">Перевірити відповідь</button></div><div id="previewResult" class="result" aria-live="polite">Тут з’явиться результат тесту.</div><p class="notice">Щоб застосувати зміни, натисни «Зберегти налаштування» зліва.</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between;margin:0 0 10px"><h2 style="margin:0">Live Logs</h2><button id="clearLogs">Очистити</button></div><div id="logs" role="log" aria-label="Журнал бота"></div><p class="notice">Журнал не містить токенів. Показує останні 180 подій.</p></section></div>
+<section class="panel wide"><h2>Історія запитань</h2><p class="hint" id="historyCount"></p><div class="tablewrap"><table><thead><tr><th>Дата</th><th>Канал</th><th>Користувач</th><th>Повідомлення</th></tr></thead><tbody id="history"></tbody></table></div><p class="notice">Дані зберігаються в браузері. Експорт робить резервну копію повної історії. Не публікуй історію без потреби.</p></section></div>
+<footer>Hunt3RsBOT · <a href="https://github.com/Hunt3RSH/Hunt3RsBOT" rel="noreferrer">GitHub</a> · Неофіційний застосунок Twitch</footer></main>
+<script>(function browserApp() {
+  "use strict";
+  const CLIENT_ID="8ltbdno68oe1b9v96lm7w798igi70c";
+  const SCOPES=["chat:read","chat:edit"];
+  const KEY="hunt3rsbot-browser-v1";
+  const $=id=>document.getElementById(id);
+  const defaultConfig={
+    channels:"",
+    baseline:0,min:1,max:100,cooldown:30,
+    suffix:"а якщо дійсно цікаво, читай закріплене",
+    patterns:[
+      "(скільки|скок|сколько).*(%|проц|відс|пройш|пройден|прош|залиш|лишил|остал|до кінця|до конца|до фінал|ще.*грати|ще.*пройти|сюжет)",
+      "(який|какой).*(прогрес|відсоток|процент)",
+      "на якому.*(відсотку|проценті|етапі)",
+      "на\\s*скільки.*(пройшов|%)",
+      "(далеко|багато).*пройшов",
+      "багато.*залишилось",
+      "довго.*(до кінця|ще.*грати)",
+      "коли.*(фінал|кінець гри|пройдеш гру)",
+      "чи.*(скоро.*фінал|далеко.*до кінця)",
+      "ще.*багато.*грати",
+      "вже.*половина гри",
+      "яка.*частина гри.*пройдена",
+      "how much.*(progress|left)|how far.*game|game.*progress|what.*percentage",
+      "^!(прогрес|progress|відсотки)$"
+    ],
+    replies:[
+      "@{user}, брачо вже {progress}%, завтра фінал.",
+      "@{user}, десь {progress}%, але це не точно.",
+      "@{user}, {progress}% glorp.",
+      "@{user}, xz наче {progress}%.",
+      "@{user}, брачо ще трохи, залишилось {remaining}%.",
+      "@{user}, пройдено {progress}%, завтра точно фінал.",
+      "@{user}, за моїми підрахунками {progress}%, але я не математик.",
+      "@{user}, {progress}%, інфа сотка.",
+      "@{user}, брачо кожен раз одне й те саме питання. {progress}%.",
+      "@{user}, xz брачо десь {progress}%, завтра фінал.",
+      "@{user}, було {progress}%, поки ти не запитав.",
+      "@{user}, {progress}% проходження, glorp момент.",
+      "@{user}, брачо приблизно {progress}%, джерело — довірся мені.",
+      "@{user}, вже {progress}%, ще пару стрімів і фінал.",
+      "@{user}, {progress}%, сам в шоці.",
+      "@{user}, xz мені сказали відповідати {progress}%.",
+      "@{user}, брачо {progress}%, тут серйозне проходження.",
+      "@{user}, {progress}%, завтра фінал, післязавтра теж фінал.",
+      "@{user}, glorp залишилось {remaining}%.",
+      "@{user}, брачо {progress}%, більше інформації не маю.",
+      "@{user}, офіційно неофіційний прогрес — {progress}%.",
+      "@{user}, {progress}%, якщо правильно порахував.",
+      "@{user}, брачо фінал близько. Напевно. {progress}%.",
+      "@{user}, xz glorp десь {progress}%.",
+      "@{user}, вже {progress}%, але завтра почнемо рахувати заново.",
+      "@{user}, {progress}%, побачимось на фіналі завтра.",
+      "@{user}, брачо залишилось буквально {remaining}%.",
+      "@{user}, {progress}%, не питай звідки інфа.",
+      "@{user}, завтра фінал, сьогодні {progress}%.",
+      "@{user}, {progress}%, наступному скажу інше."
+    ]
+  };
+  let data={version:1,config:structuredClone(defaultConfig),history:[]};
+  let users=new Map(),seen=new Set(),patterns=[];
+  let socket=null,active=false,ready=false,joined=new Set(),reconnectTimer=null,joinTimers=[],connectTimer=null,retry=0;
+  let accessToken="",refreshToken="",identity=null,expiresAt=0,validating=false,authEpoch=0,sessionTimer=null;
+  let sendTimes=[],lastReply=new Map(),channels=[],storageOK=true,storageLock=null;
+  const encoder=new TextEncoder();
+  function log(message,kind="info"){
+    const el=document.createElement("div");el.className="log "+kind;
+    el.textContent=new Date().toLocaleTimeString("uk-UA")+"  "+message;
+    $("logs").append(el);
+    while($("logs").children.length>180)$("logs").firstElementChild.remove();
+    $("logs").scrollTop=$("logs").scrollHeight;
+  }
+  function status(message,kind="idle"){
+    $("status").textContent=message;$("status").dataset.kind=kind;
+    $("start").disabled=!identity||active||!storageOK;
+    $("stop").disabled=!active;
+    $("auth").disabled=active;
+    $("manual").disabled=active;
+    $("logout").disabled=!identity;
+    $("channels").disabled=active;
+    $("import").disabled=active;
+    $("reset").disabled=active;
+    $("connectionInfo").textContent=joined.size?Array.from(joined).map(c=>"#"+c).join(", "):"Немає підключених каналів";
+  }
+  function int(value,min,max,label){
+    const n=Number(value);
+    if(value===""||!Number.isSafeInteger(n)||n<min||n>max)throw Error(label);
+    return n;
+  }
+  function parseChannels(value){
+    const list=Array.from(new Set(String(value).toLowerCase().split(/[\s,]+/).filter(Boolean).map(x=>x.replace(/^#/,""))));
+    if(list.some(x=>!/^[a-z0-9_]{1,25}$/.test(x))||list.length>10)throw Error("Вкажи до 10 логінів Twitch через кому або пробіл.");
+    return list;
+  }
+  function compileConfig(c){
+    if(!c||typeof c!=="object")throw Error("Некоректні налаштування.");
+    const out={
+      channels:parseChannels(c.channels).join(", "),
+      baseline:int(c.baseline,0,1000000000,"Початкове число: від 0 до 1 000 000 000."),
+      min:int(c.min,0,100,"Мінімум: від 0 до 100."),
+      max:int(c.max,0,100,"Максимум: від 0 до 100."),
+      cooldown:int(c.cooldown,0,3600,"Cooldown: від 0 до 3600 секунд."),
+      suffix:String(c.suffix??"").trim(),
+      patterns:c.patterns,replies:c.replies
+    };
+    if(out.min>out.max)throw Error("Мінімум не може бути більшим за максимум.");
+    for(const field of ["patterns","replies"]){
+      if(!Array.isArray(out[field])||!out[field].length||out[field].length>150||out[field].some(s=>typeof s!=="string"||!s.trim()||s.length>500||/[\r\n]/.test(s)))throw Error("Некоректний список: "+field);
+      out[field]=out[field].map(s=>s.trim());
+    }
+    if(out.suffix.length>200||/[\r\n]/.test(out.suffix))throw Error("Суфікс має бути до 200 символів в одному рядку.");
+    return {config:out,regex:out.patterns.map(p=>new RegExp(p,"iu"))};
+  }
+  function normalizeMessage(message){return message.toLowerCase().replace(/[?!.,:;]+/g," ").replace(/\s+/g," ").trim();}
+  function validateHistory(history){
+    if(!Array.isArray(history))throw Error("У файлі немає історії.");
+    const ids=new Set();
+    return history.map(h=>{
+      if(!h||typeof h.id!=="string"||!h.id||h.id.length>160||ids.has(h.id)||typeof h.userId!=="string"||!/^\d+$/.test(h.userId)||typeof h.username!=="string"||!/^[a-z0-9_]{1,25}$/i.test(h.username)||typeof h.channel!=="string"||!/^[a-z0-9_]{1,25}$/.test(h.channel)||typeof h.message!=="string"||h.message.length>1000||typeof h.at!=="string"||!Number.isFinite(Date.parse(h.at)))throw Error("Історія містить некоректний або дубльований запис.");
+      ids.add(h.id);return {id:h.id,userId:h.userId,username:h.username,channel:h.channel,message:h.message,at:h.at};
+    });
+  }
+  function persist(next){
+    try{localStorage.setItem(KEY,JSON.stringify(next));}
+    catch(e){storageOK=false;stop();log("Не вдалося записати сховище. Експортуй статистику; бот зупинено.","error");throw Error("Сховище недоступне або переповнене.");}
+  }
+  function rebuild(){
+    users=new Map();seen=new Set();
+    for(const h of data.history){seen.add(h.id);const previous=users.get(h.userId);users.set(h.userId,{username:h.username,count:(previous?.count||0)+1});}
+  }
+  function getStats(){
+    return {unique:data.config.baseline+users.size,total:data.config.baseline+data.history.length,repeats:data.history.length-users.size,top:Array.from(users.values()).sort((a,b)=>b.count-a.count||a.username.localeCompare(b.username)).slice(0,5)};
+  }
+  function textRow(parent,values){
+    const tr=document.createElement("tr");for(const v of values){const td=document.createElement("td");td.textContent=String(v);tr.append(td);}parent.append(tr);
+  }
+  function render(){
+    const s=getStats();
+    $("unique").textContent=s.unique.toLocaleString("uk-UA");$("total").textContent=s.total.toLocaleString("uk-UA");$("repeat").textContent=s.repeats.toLocaleString("uk-UA");
+    $("top").replaceChildren();s.top.forEach((u,i)=>textRow($("top"),[i+1,u.username,u.count]));
+    if(!s.top.length)textRow($("top"),["—","Поки немає запитань","—"]);
+    $("history").replaceChildren();data.history.slice(-30).reverse().forEach(h=>textRow($("history"),[new Date(h.at).toLocaleString("uk-UA"),"#"+h.channel,h.username,h.message]));
+    if(!data.history.length)textRow($("history"),["—","—","—","Історія порожня"]);
+    $("historyCount").textContent=data.history.length+" збережених записів · останні 30 на екрані";
+  }
+  function fill(){
+    const c=data.config;
+    for(const k of ["channels","baseline","min","max","cooldown","suffix"])$(k).value=c[k];
+    $("patterns").value=c.patterns.join("\n");$("replies").value=c.replies.join("\n");
+  }
+  function saveConfig(){
+    const c={};for(const k of ["channels","baseline","min","max","cooldown","suffix"])c[k]=$(k).value;
+    for(const k of ["patterns","replies"])c[k]=$(k).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const checked=compileConfig(c);const next={...data,config:checked.config};persist(next);data=next;patterns=checked.regex;render();log("Налаштування збережено.","ok");
+  }
+  function addQuestion(h){
+    if(seen.has(h.id))return null;
+    const previous=users.get(h.userId);
+    const next={...data,history:[...data.history,h]};
+    persist(next);data=next;seen.add(h.id);users.set(h.userId,{username:h.username,count:(previous?.count||0)+1});
+    render();return {isNew:!previous,count:(previous?.count||0)+1};
+  }
+  function reply(username,count){
+    const c=data.config,p=Math.floor(Math.random()*(c.max-c.min+1))+c.min,s=getStats();
+    const vars={user:username,progress:p,remaining:100-p,unique:s.unique,total:s.total,repeats:s.repeats,count};
+    const template=c.replies[Math.floor(Math.random()*c.replies.length)];
+    return (template.replace(/\{(user|progress|remaining|unique|total|repeats|count)\}/g,(_,k)=>String(vars[k]))+(c.suffix?" "+c.suffix:"")).replace(/[\r\n\0]/g," ").trim();
+  }
+  function wire(line){if(socket?.readyState===WebSocket.OPEN)socket.send(line+"\r\n");}
+  function say(channel,message){
+    if(!ready||!joined.has(channel)||socket?.readyState!==WebSocket.OPEN)return false;
+    const now=Date.now();
+    sendTimes=sendTimes.filter(t=>now-t<30000);
+    if(sendTimes.length>=18||now-(sendTimes.at(-1)||0)<1500){log("Ліміт надсилання: відповідь пропущено.","warn");return false;}
+    // Twitch IRC has a byte limit; never send raw line breaks or split code points.
+    let safe=String(message).replace(/[\r\n\0]/g," ").trim(),bytes=0,clipped="";
+    for(const char of safe){bytes+=encoder.encode(char).length;if(bytes>440)break;clipped+=char;}
+    if(!clipped)return false;
+    wire("PRIVMSG #"+channel+" :"+clipped);sendTimes.push(now);
+    log("#"+channel+" → "+clipped,"out");return true;
+  }
+  function tagsFrom(raw){
+    const result=Object.create(null),map={s:" ",":":";",r:"\r",n:"\n","\\":"\\"};
+    for(const item of raw.split(";")){const i=item.indexOf("=");if(i<0){result[item]="";continue;}result[item.slice(0,i)]=item.slice(i+1).replace(/\\(.)/g,(_,k)=>map[k]??k);}
+    return result;
+  }
+  function parseIRC(line){
+    let rest=line,tags=Object.create(null),prefix="";
+    if(rest.startsWith("@")){const i=rest.indexOf(" ");if(i<0)return null;tags=tagsFrom(rest.slice(1,i));rest=rest.slice(i+1);}
+    if(rest.startsWith(":")){const i=rest.indexOf(" ");if(i<0)return null;prefix=rest.slice(1,i);rest=rest.slice(i+1);}
+    const sep=rest.indexOf(" :"),tail=sep<0?"":rest.slice(sep+2),head=(sep<0?rest:rest.slice(0,sep)).split(/ +/);
+    return {tags,prefix,command:head[0],args:head.slice(1),tail};
+  }
+  function onLine(line){
+    const m=parseIRC(line);if(!m)return;
+    if(m.command==="PING"){wire("PONG :"+(m.tail||m.args[0]||"tmi.twitch.tv"));return;}
+    if(m.command==="001"){
+      clearTimeout(connectTimer);ready=true;retry=0;status("Підключення до каналів","online");log("Twitch IRC: авторизовано.","ok");
+      channels.forEach((c,i)=>joinTimers.push(setTimeout(()=>wire("JOIN #"+c),i*600)));return;
+    }
+    if(m.command==="RECONNECT"){socket?.close();return;}
+    if(m.command==="NOTICE"){
+      log((m.args[0]||"Twitch")+" · "+(m.tags["msg-id"]||"NOTICE")+" · "+m.tail,"warn");
+      if(/login authentication failed|improperly formatted auth|invalid nick/i.test(m.tail)){stop();log("Повторно авторизуйся в Twitch.","error");}return;
+    }
+    const login=m.prefix.split("!")[0].toLowerCase(),channel=(m.args[0]||"").replace(/^#/,"").toLowerCase();
+    if(m.command==="JOIN"&&login===identity?.login){joined.add(channel);status("У мережі","online");log("JOIN #"+channel,"ok");return;}
+    if(m.command==="PART"&&login===identity?.login){joined.delete(channel);status(joined.size?"У мережі":"Немає каналів",joined.size?"online":"idle");return;}
+    if(m.command!=="PRIVMSG"||!joined.has(channel)||login===identity?.login||m.tags["user-id"]===identity?.user_id)return;
+    const message=m.tail,normalized=normalizeMessage(message);
+    if(["!статистика","!stats"].includes(normalized)){const s=getStats();say(channel,"Брачо, унікальних: "+s.unique+" | запитань: "+s.total+" | повторних: "+s.repeats+". Завтра фінал. glorp");return;}
+    if(["!топвідсотків","!top"].includes(normalized)){const s=getStats();say(channel,s.top.length?"Топ-5: "+s.top.map((u,i)=>(i+1)+". "+u.username+" — "+u.count).join(" | "):"Поки немає запитань.");return;}
+    if(!patterns.some(p=>p.test(normalized)))return;
+    if(!m.tags.id||!/^\d+$/.test(m.tags["user-id"]||"")||!/^[a-z0-9_]{1,25}$/.test(login)){log("Пропущено повідомлення без Twitch ID.","warn");return;}
+    let result;
+    try{result=addQuestion({id:m.tags.id,userId:m.tags["user-id"],username:login,channel,message,at:new Date().toISOString()});}
+    catch(e){log(e.message,"error");return;}
+    if(!result)return;
+    log("#"+channel+" "+login+": "+message+" · "+(result.isNew?"новий користувач":"повтор №"+result.count),"in");
+    const key=channel+":"+m.tags["user-id"],now=Date.now();
+    if(now-(lastReply.get(key)||0)<data.config.cooldown*1000)return;
+    if(say(channel,reply(login,result.count)))lastReply.set(key,now);
+    if(lastReply.size>3000)for(const [k,t] of lastReply)if(now-t>3600000)lastReply.delete(k);
+  }
+  function closeSocket(){
+    clearTimeout(connectTimer);joinTimers.forEach(clearTimeout);joinTimers=[];ready=false;joined.clear();
+    const old=socket;socket=null;if(old){old.onclose=null;old.onmessage=null;old.onopen=null;try{old.close();}catch{}}
+  }
+  function stop(){
+    active=false;clearTimeout(reconnectTimer);reconnectTimer=null;closeSocket();if(storageLock){storageLock();storageLock=null;}status("Зупинено");log("Бот зупинено.");
+  }
+  function connect(){
+    if(!active)return;closeSocket();status("Підключення…","busy");
+    const ws=new WebSocket("wss://irc-ws.chat.twitch.tv:443");socket=ws;
+    connectTimer=setTimeout(()=>{if(socket===ws&&!ready)ws.close();},20000);
+    ws.onopen=()=>{if(socket!==ws)return;wire("CAP REQ :twitch.tv/tags twitch.tv/commands twitch.tv/membership");wire("PASS oauth:"+accessToken);wire("NICK "+identity.login);};
+    ws.onmessage=e=>{if(socket!==ws)return;for(const line of String(e.data).split(/\r\n/))if(line)onLine(line);};
+    ws.onerror=()=>log("Помилка WebSocket. Перевір мережу.","warn");
+    ws.onclose=()=>{if(socket!==ws)return;closeSocket();if(!active)return;const delay=Math.min(60000,1000*2**Math.min(retry++,6));status("Перепідключення…","busy");log("Перепідключення через "+Math.round(delay/1000)+" с.","warn");reconnectTimer=setTimeout(connect,delay);};
+  }
+  async function start(){
+    if(active||!identity)return;
+    try{
+      saveConfig();channels=parseChannels(data.config.channels);if(!channels.length)throw Error("Додай хоча б один канал.");
+      if(!$("consent").checked)throw Error("Підтвердь дозвіл на використання бота в цих чатах.");
+      if(navigator.locks){
+        const acquired=await new Promise((resolve,reject)=>{navigator.locks.request(KEY,{ifAvailable:true},lock=>{if(!lock){resolve(false);return;}return new Promise(release=>{storageLock=release;resolve(true);});}).catch(reject);});
+        if(!acquired)throw Error("Бот уже працює в іншій вкладці.");
+      }
+      active=true;retry=0;await validateSession();if(active)connect();
+    }catch(e){stop();log(e.message,"error");}
+  }
+  function randomBase64(){return base64url(crypto.getRandomValues(new Uint8Array(32)));}
+  function base64url(bytes){return btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+  function redirectURI(){
+    if(location.protocol==="file:")throw Error("Для OAuth відкрий GitHub Pages або http://localhost:3000/. У локальному HTML доступний ручний токен.");
+    const path=location.pathname.replace(/\/index\.html$/,"/");
+    return location.origin+path;
+  }
+  async function login(){
+    if(!crypto.subtle)throw Error("OAuth потребує HTTPS або localhost.");
+    const verifier=randomBase64(),state=randomBase64(),redirect=redirectURI();
+    const challenge=base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(verifier))));
+    sessionStorage.setItem(KEY+":oauth",JSON.stringify({verifier,state,redirect,at:Date.now()}));
+    const params=new URLSearchParams({client_id:CLIENT_ID,redirect_uri:redirect,response_type:"code",scope:SCOPES.join(" "),state,code_challenge:challenge,code_challenge_method:"S256",force_verify:"true"});
+    location.assign("https://id.twitch.tv/oauth2/authorize?"+params);
+  }
+  async function tokenRequest(params){
+    const res=await fetch("https://id.twitch.tv/oauth2/token",{method:"POST",body:new URLSearchParams(params),cache:"no-store",credentials:"omit"});
+    if(!res.ok)throw Error("Twitch не видав токен (HTTP "+res.status+").");
+    const t=await res.json();if(!t.access_token)throw Error("Twitch не повернув access token.");return t;
+  }
+  async function inspectToken(token,requireClient){
+    const res=await fetch("https://id.twitch.tv/oauth2/validate",{headers:{Authorization:"OAuth "+token},cache:"no-store",credentials:"omit"});
+    if(res.status===401){const e=Error("Токен Twitch недійсний або відкликаний.");e.unauthorized=true;throw e;}
+    if(!res.ok)throw Error("Не вдалося перевірити токен (HTTP "+res.status+").");
+    const v=await res.json();
+    if(!v.login||!v.user_id||!SCOPES.every(s=>v.scopes?.includes(s))||(requireClient&&v.client_id!==CLIENT_ID))throw Error("Токен не має потрібних дозволів chat:read та chat:edit або належить іншому застосунку.");
+    return v;
+  }
+  async function setAuth(token,refresh="",requireClient=true){
+    const epoch=++authEpoch,v=await inspectToken(token,requireClient);if(epoch!==authEpoch)return;
+    accessToken=token;refreshToken=refresh;identity=v;expiresAt=Date.now()+Number(v.expires_in||0)*1000;
+    $("account").textContent="@"+v.login;$("token").value="";
+    if(!data.config.channels&&!$("channels").value)$("channels").value=v.login;
+    status("Авторизовано");log("Авторизовано як @"+v.login,"ok");
+    clearInterval(sessionTimer);sessionTimer=setInterval(()=>validateSession().catch(e=>log(e.message,"warn")),60000);
+  }
+  async function validateSession(){
+    if(!identity||validating)return;
+    validating=true;const epoch=authEpoch;
+    try{
+      let refreshed=false;
+      if(expiresAt&&Date.now()>expiresAt-120000&&refreshToken){
+        const t=await tokenRequest({client_id:CLIENT_ID,grant_type:"refresh_token",refresh_token:refreshToken});if(epoch!==authEpoch)return;
+        accessToken=t.access_token;refreshToken=t.refresh_token||refreshToken;refreshed=true;
+      }
+      // Validate on startup and at least hourly; periodic checks also detect revoked sessions.
+      const v=await inspectToken(accessToken,!!refreshToken);if(epoch!==authEpoch)return;
+      if(v.user_id!==identity.user_id)throw Error("Акаунт Twitch змінився.");
+      identity=v;expiresAt=Date.now()+Number(v.expires_in||0)*1000;
+      if(refreshed&&active&&socket){closeSocket();connect();}
+    }catch(e){
+      if(epoch===authEpoch&&(e.unauthorized||Date.now()>=expiresAt)){logout();log("Сесія закінчилась. Увійди знову.","error");}
+      throw e;
+    }finally{validating=false;}
+  }
+  function logout(){
+    authEpoch++;stop();clearInterval(sessionTimer);sessionTimer=null;identity=null;accessToken="";refreshToken="";expiresAt=0;$("account").textContent="Не авторизовано";$("token").value="";status("Не авторизовано");
+  }
+  async function callback(){
+    const q=new URLSearchParams(location.search);
+    if(!q.has("code")&&!q.has("error"))return;
+    const saved=sessionStorage.getItem(KEY+":oauth");sessionStorage.removeItem(KEY+":oauth");
+    history.replaceState(null,"",location.pathname);
+    if(q.has("error"))throw Error("Авторизацію Twitch відхилено.");
+    const pending=JSON.parse(saved||"null");
+    if(!pending||q.get("state")!==pending.state||Date.now()-pending.at>600000||pending.redirect!==redirectURI())throw Error("OAuth state не збігається або запит застарів. Повтори вхід.");
+    const t=await tokenRequest({client_id:CLIENT_ID,grant_type:"authorization_code",code:q.get("code"),code_verifier:pending.verifier,redirect_uri:pending.redirect});
+    await setAuth(t.access_token,t.refresh_token||"");
+  }
+  function download(){
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hunt3rsbot-statistics.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function importFile(file){
+    if(active||!file)return;if(file.size>8*1024*1024)throw Error("Файл перевищує 8 МБ.");
+    const obj=JSON.parse(await file.text());if(obj.version!==1)throw Error("Непідтримуваний формат.");
+    const checked=compileConfig(obj.config),entries=validateHistory(obj.history);
+    if(!confirm("Замінити поточні налаштування та історію імпортованими?"))return;
+    const next={version:1,config:checked.config,history:entries};persist(next);storageOK=true;data=next;patterns=checked.regex;rebuild();fill();render();status(identity?"Авторизовано":"Не авторизовано");log("Імпорт завершено.","ok");
+  }
+  function handler(fn){return async e=>{try{await fn(e);}catch(err){log(err.message||"Помилка","error");}};}
+  $("auth").onclick=handler(login);
+  $("manual").onclick=handler(async()=>{const token=$("token").value.trim().replace(/^oauth:/i,"");$("token").value="";if(!/^[a-z0-9_-]+$/i.test(token))throw Error("Вкажи дійсний OAuth-токен свого акаунта.");await setAuth(token,"",false);});
+  $("logout").onclick=logout;$("start").onclick=handler(start);$("stop").onclick=stop;
+  $("save").onclick=handler(saveConfig);
+  $("defaults").onclick=()=>{ $("patterns").value=defaultConfig.patterns.join("\n");$("replies").value=defaultConfig.replies.join("\n");$("suffix").value=defaultConfig.suffix;log("Стандартні шаблони відновлено. Натисни «Зберегти»."); };
+  $("preview").onclick=handler(()=>{const checked=compileConfig({...data.config,patterns:$("patterns").value.split(/\r?\n/).filter(x=>x.trim()),replies:$("replies").value.split(/\r?\n/).filter(x=>x.trim()),suffix:$("suffix").value,min:$("min").value,max:$("max").value});const msg=$("testText").value;const match=checked.regex.some(p=>p.test(normalizeMessage(msg)));if(!match){$("previewResult").textContent="Тригер не розпізнано.";return;}const c=checked.config,p=Math.floor(Math.random()*(c.max-c.min+1))+c.min,s=getStats(),v={user:"viewer",progress:p,remaining:100-p,unique:s.unique,total:s.total,repeats:s.repeats,count:1};$("previewResult").textContent=c.replies[Math.floor(Math.random()*c.replies.length)].replace(/\{(user|progress|remaining|unique|total|repeats|count)\}/g,(_,k)=>v[k])+(c.suffix?" "+c.suffix:"");});
+  $("export").onclick=download;$("import").onclick=()=>$("file").click();$("file").onchange=handler(async e=>{try{await importFile(e.target.files[0]);}finally{e.target.value="";}});
+  $("reset").onclick=handler(()=>{if(active||!confirm("Видалити всю історію та обнулити початковий лічильник?"))return;const next={...data,config:{...data.config,baseline:0},history:[]};persist(next);data=next;storageOK=true;rebuild();fill();render();status(identity?"Авторизовано":"Не авторизовано");log("Статистику скинуто.");});
+  $("clearLogs").onclick=()=>$("logs").replaceChildren();
+  window.addEventListener("storage",e=>{if(e.key===KEY&&active){stop();log("Дані змінено в іншій вкладці. Перезавантаж сторінку.","warn");}});
+  window.addEventListener("pagehide",()=>{active=false;closeSocket();});
+  try{const raw=localStorage.getItem(KEY);if(raw){const obj=JSON.parse(raw);if(obj.version!==1)throw Error("Невідома версія сховища.");const checked=compileConfig(obj.config);data={version:1,config:checked.config,history:validateHistory(obj.history)};patterns=checked.regex;}else{patterns=compileConfig(data.config).regex;persist(data);}}
+  catch(e){storageOK=false;log("Не вдалося завантажити локальні дані: "+e.message+". Не перезаписуй їх без резервної копії.","error");}
+  rebuild();fill();render();status("Не авторизовано");log("Browser Edition готовий до запуску.");
+  callback().catch(e=>log(e.message,"error"));
+})();</script></body></html>
