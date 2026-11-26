@@ -2,28 +2,29 @@
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><title>Hunt3RsBOT — Browser Edition</title>
 <style>
 :root{color-scheme:dark;--bg:#101015;--panel:#181820;--line:#30303c;--muted:#a2a2b2;--text:#f0eff6;--accent:#a970ff;--green:#5cdb9b;--red:#ff8888}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#211833 0,transparent 46%),var(--bg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}main{max-width:1200px;margin:auto;padding:28px 22px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:13px}.logo{background:#9146ff;border-radius:14px;width:48px;height:48px;display:grid;place-items:center;font-weight:900;font-size:23px;color:white;box-shadow:0 8px 28px #9146ff30}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:17px;margin-bottom:12px}.sub,small,.hint{color:var(--muted)}.status{border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:650;white-space:nowrap}.status[data-kind=online]{color:var(--green);border-color:#386f55}.status[data-kind=busy]{color:#f1c576}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}.metric strong{display:block;font-size:34px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-1px}.metric:first-child strong{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.wide{grid-column:1/-1}label{display:block;color:#c8c7d2;margin:13px 0 5px;font-size:13px;font-weight:600}input:not([type=checkbox]),textarea{width:100%;background:#101016;border:1px solid #393945;border-radius:8px;padding:10px 12px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:140px;font:12px/1.6 ui-monospace,Consolas,monospace}button{border:1px solid #3c3c49;background:#252530;color:var(--text);border-radius:8px;padding:9px 13px;font:600 13px system-ui;cursor:pointer}button:hover:not(:disabled){filter:brightness(1.17)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#9146ff;border-color:#9146ff;color:white}.danger{color:#ff9898}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}.row>*{min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check{display:flex;gap:9px;align-items:start;font-weight:400;line-height:1.5}.check input{margin-top:4px;accent-color:#9146ff}.account{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#111117;border-radius:10px;padding:12px;flex-wrap:wrap}.account strong{color:#c5a5ff}.notice{font-size:12px;color:var(--muted);margin-top:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}td:last-child{font-variant-numeric:tabular-nums}tr:last-child td{border:0}#top td:last-child{text-align:right;color:#d6bbff}#logs{height:240px;overflow:auto;background:#0b0b10;border:1px solid #252530;border-radius:9px;padding:12px;font:12px/1.65 ui-monospace,Consolas,monospace}.log{overflow-wrap:anywhere;color:#b4b4c4}.log.ok{color:var(--green)}.log.warn{color:#eac274}.log.error{color:var(--red)}.log.out{color:#c5a5ff}.log.in{color:#8ebcff}.result{min-height:40px;background:#111117;border-radius:8px;padding:10px;margin-top:10px;overflow-wrap:anywhere}details{margin-top:14px}summary{cursor:pointer;color:#c8c7d2}select{background:#101016;border:1px solid #393945;border-radius:8px;color:var(--text);padding:9px;font:inherit;max-width:100%}#diagnostic[data-kind=error]{color:var(--red)}#diagnostic[data-kind=warn]{color:#eac274}#diagnostic[data-kind=ok]{color:var(--green)}footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}a{color:#c5a5ff}button:focus-visible,a:focus-visible{outline:2px solid #c5a5ff;outline-offset:3px}@media(max-width:760px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.stats{gap:7px}.metric{padding:11px}.metric strong{font-size:25px}.metric small{font-size:11px}header{gap:8px}h1{font-size:19px}.logo{width:38px;height:38px}.status{font-size:11px;padding:5px 8px}.panel{padding:14px}}
-</style></head><body><main>
-<header><div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>Hunt3RsBOT</h1><p class="sub">Browser Edition · v1.1</p></div></div><span id="status" class="status" role="status">Не авторизовано</span></header>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:7px;border:1px solid var(--line);background:var(--panel);border-radius:12px}.tabs button{background:transparent;border-color:transparent;color:var(--muted)}.tabs button.selected{background:#382552;color:#e5d2ff;border-color:#64449a}.savebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--muted);font-size:12px}.pane[hidden]{display:none!important}.editor-row,.editor-head{display:grid;grid-template-columns:minmax(0,1fr) 74px 90px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.editor-row.command-row,.editor-head.command-row{grid-template-columns:minmax(105px,1fr) minmax(0,3fr) 74px 90px}.editor-head{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:14px}.editor-row input[type=checkbox]{justify-self:center;width:18px;height:18px;accent-color:#9146ff}.editor-row button{padding:8px}.builtin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.builtin{background:#111117;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0}.builtin strong{color:#d6bbff}#logs{height:440px}.savebar button{flex-shrink:0}@media(max-width:620px){.editor-row.command-row{grid-template-columns:1fr 48px 78px}.editor-row.command-row input[data-field=command]{grid-column:1/-1}.editor-head.command-row{display:none}.editor-row,.editor-head{grid-template-columns:minmax(0,1fr) 48px 78px;gap:6px}.builtin-grid{grid-template-columns:1fr}.tabs button{padding:7px 9px}.savebar{align-items:flex-start}}</style></head><body><main>
+<header><div class="brand"><div class="logo" aria-hidden="true">H</div><div><h1>Hunt3RsBOT</h1><p class="sub">Browser Edition · 0.02</p></div></div><span id="status" class="status" role="status">Не авторизовано</span></header>
 <section class="stats" aria-label="Статистика"><div class="metric"><small>Унікальних глядачів</small><strong id="unique">0</strong></div><div class="metric"><small>Усього запитань</small><strong id="total">0</strong></div><div class="metric"><small>Повторних</small><strong id="repeat">0</strong></div></section>
-<div class="grid"><div class="stack">
-<section class="panel"><h2>Підключення до Twitch</h2><div class="account"><strong id="account">Не авторизовано</strong><button id="auth" class="primary">Увійти через Twitch</button><button id="logout">Вийти</button></div>
+<nav class="tabs" aria-label="Розділи бота"><button type="button" data-tab="home" class="selected" aria-pressed="true">Головна</button><button type="button" data-tab="commands" class="" aria-pressed="false">Команди</button><button type="button" data-tab="auto" class="" aria-pressed="false">Автовідповіді</button><button type="button" data-tab="timers" class="" aria-pressed="false">Таймери</button><button type="button" data-tab="progress" class="" aria-pressed="false">Відсотки</button><button type="button" data-tab="stats" class="" aria-pressed="false">Статистика</button><button type="button" data-tab="logs" class="" aria-pressed="false">Логи</button></nav><div class="savebar"><span id="saveStatus" role="status">Налаштування зберігаються у браузері</span><button id="save" class="primary">Зберегти налаштування</button></div><div class="pane stack" data-pane="home"><div class="grid"><section class="panel"><h2>Підключення до Twitch</h2><div class="account"><strong id="account">Не авторизовано</strong><button id="auth" class="primary">Увійти через Twitch</button><button id="logout">Вийти</button></div>
 <details><summary>Ручне підключення через OAuth-токен</summary><label for="token">Токен акаунта бота</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="oauth:…"><button id="manual" style="margin-top:8px">Перевірити токен</button><p class="notice">Тільки власний токен з chat:read і chat:edit. Токен не зберігається на диску.</p></details>
 <label for="channels">Канали (логіни через кому)</label><input id="channels" placeholder="channel_one, channel_two" spellcheck="false">
 <label class="check"><input type="checkbox" id="consent">Маю дозвіл на автоматичні відповіді в зазначених чатах.</label>
-<div class="row"><button class="primary" id="start" disabled>▶ Запустити</button><button id="stop" disabled>■ Зупинити</button></div><p id="connectionInfo" class="notice">Немає підключених каналів</p><div id="diagnostic" class="result" role="status">Увійди через Twitch і запусти бота.</div><div class="row"><select id="testChannel" aria-label="Канал для тесту" disabled></select><button id="testSend" disabled>Надіслати тест у чат</button></div><label class="check"><input type="checkbox" id="debugChat" checked>Показувати отримані повідомлення у Live Logs</label><p class="notice">Тестуй запитання з іншого акаунта: бот ігнорує власні повідомлення. Тримай вкладку відкритою. OAuth працює на зареєстрованому HTTPS URL або localhost. Відповіді надсилаються від акаунта, яким ти увійшов.</p></section>
-<section class="panel"><h2>Налаштування лічильника</h2><div class="fields"><div><label for="baseline">Початкове число</label><input id="baseline" type="number" min="0" max="1000000000"></div><div><label for="cooldown">Cooldown на користувача, с</label><input id="cooldown" type="number" min="0" max="3600"></div><div><label for="min">Мінімальний %</label><input id="min" type="number" min="0" max="100"></div><div><label for="max">Максимальний %</label><input id="max" type="number" min="0" max="100"></div></div><p class="notice">Початкове число додається до унікальних і загальних запитань. Наприклад, 163 + нові користувачі. Старі автори невідомі й не потрапляють у топ. Повтори рахуються навіть під час cooldown.</p><div class="row"><button id="save" class="primary">Зберегти налаштування</button></div></section>
-<section class="panel"><h2>Топ-5 користувачів</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Користувач</th><th>Запитань</th></tr></thead><tbody id="top"></tbody></table></div><p class="notice">Унікальність за Twitch User ID, спільна статистика для всіх каналів.</p><div class="row"><button id="export">Експорт JSON</button><button id="import">Імпорт JSON</button><button class="danger" id="reset">Скинути</button><input type="file" id="file" accept=".json,application/json" hidden></div></section></div>
-<div class="stack"><section class="panel"><h2>Тригери та відповіді</h2><label for="patterns">Регулярні вирази — один на рядок, без /…/</label><textarea id="patterns" rows="8" spellcheck="false"></textarea><label for="replies">Варіанти відповідей — один на рядок</label><textarea id="replies" rows="9" spellcheck="false"></textarea><p class="notice">Змінні: {user}, {progress}, {remaining}, {unique}, {total}, {repeats}, {count}.</p><label for="suffix">Фраза наприкінці</label><input id="suffix"><div class="row"><button id="defaults">Стандартні шаблони</button></div><label for="testText">Тест без надсилання в Twitch</label><input id="testText" value="скільки %?"><div class="row"><button id="preview">Перевірити відповідь</button></div><div id="previewResult" class="result" aria-live="polite">Тут з’явиться результат тесту.</div><p class="notice">Щоб застосувати зміни, натисни «Зберегти налаштування» зліва.</p></section>
-<section class="panel"><div class="row" style="justify-content:space-between;margin:0 0 10px"><h2 style="margin:0">Live Logs</h2><button id="clearLogs">Очистити</button></div><div id="logs" role="log" aria-label="Журнал бота"></div><p class="notice">Журнал не містить токенів. Показує останні 180 подій.</p></section></div>
-<section class="panel wide"><h2>Історія запитань</h2><p class="hint" id="historyCount"></p><div class="tablewrap"><table><thead><tr><th>Дата</th><th>Канал</th><th>Користувач</th><th>Повідомлення</th></tr></thead><tbody id="history"></tbody></table></div><p class="notice">Дані зберігаються в браузері. Експорт робить резервну копію повної історії. Не публікуй історію без потреби.</p></section></div>
-<footer>Hunt3RsBOT · <a href="https://github.com/Hunt3RSH/Hunt3RsBOT" rel="noreferrer">GitHub</a> · Неофіційний застосунок Twitch</footer></main>
+<div class="row"><button class="primary" id="start" disabled>▶ Запустити</button><button id="stop" disabled>■ Зупинити</button></div><p id="connectionInfo" class="notice">Немає підключених каналів</p><div id="diagnostic" class="result" role="status">Увійди через Twitch і запусти бота.</div><div class="row"><select id="testChannel" aria-label="Канал для тесту" disabled></select><button id="testSend" disabled>Надіслати тест у чат</button></div><label class="check"><input type="checkbox" id="debugChat" checked>Показувати отримані повідомлення у Live Logs</label><p class="notice">Тестуй запитання з іншого акаунта: бот ігнорує власні повідомлення. Тримай вкладку відкритою. OAuth працює на зареєстрованому HTTPS URL або localhost. Відповіді надсилаються від акаунта, яким ти увійшов.</p></section><section class="panel"><h2>Панель керування</h2><p class="hint">Налаштовуй команди, автовідповіді, таймери та відсотки у вкладках. Нові модулі вимкнено за замовчуванням, а відсотки працюють як раніше.</p><p class="notice">Зміни списку каналів застосовуються при наступному запуску. Інші налаштування — після збереження.</p></section></div></div><div class="pane stack" data-pane="commands" hidden><section class="panel"><h2>Власні команди</h2><p class="hint">Редагуй команду та відповідь, постав галочку для активації. Змінні: {user}, {channel}, {target}. Для !трейд встав власне посилання.</p><div class="editor-head command-row"><span>Команда</span><span>Відповідь</span><span>Активна</span><span></span></div><div id="commandRows"></div><div class="row"><button id="addCommand" class="primary">+ Додати команду</button><button id="restoreCommands">Початкові шаблони</button></div></section><section class="panel"><h2>Розважальні команди</h2><div id="builtinRows" class="builtin-grid"></div><label class="check"><input type="checkbox" id="statsCommands">Команди !статистика, !stats, !топвідсотків, !top</label><label for="commandTest">Тест команди або автовідповіді (без Twitch)</label><input id="commandTest" value="!любов @streamer"><div class="row"><button id="commandPreview">Перевірити</button></div><div id="commandResult" class="result" aria-live="polite">Тут з’явиться результат.</div></section></div><div class="pane stack" data-pane="auto" hidden><section class="panel"><h2>Реакції на повідомлення</h2><p class="hint">{user} — нікнейм, {channel} — канал.</p><label class="check"><input type="checkbox" id="autoY">Реагувати на символ «Ы» або «ы»</label><label for="autoYText">Текст відповіді</label><input id="autoYText"><label class="check"><input type="checkbox" id="autoDa">Реагувати на окреме слово «да»</label><label for="autoDaText">Текст відповіді</label><input id="autoDaText"></section><section class="panel"><h2>Автоматичне привітання рейду</h2><label class="check"><input type="checkbox" id="raidEnabled">Увімкнути shoutout під час рейду</label><label for="raidText">Повідомлення</label><input id="raidText"><p class="notice">Змінні: {raider}, {viewers}, {channel}. Звичайне повідомлення, не модераторська команда /shoutout.</p></section></div><div class="pane stack" data-pane="timers" hidden><section class="panel"><h2>Періодичні повідомлення</h2><label class="check"><input type="checkbox" id="timerEnabled">Увімкнути таймери</label><div class="fields"><div><label for="timerMinutes">Інтервал, хвилин</label><input id="timerMinutes" type="number" min="1" max="1440"></div><div><label for="timerChannel">Канал надсилання (логін)</label><input id="timerChannel" placeholder="hunt3r_wtf"></div></div><p class="notice">Одне активне повідомлення за інтервал у вибраний підключений канал, по черзі. Бот має бути запущений, а вкладка — відкритою.</p><div class="editor-head"><span>Повідомлення</span><span>Активне</span><span></span></div><div id="timerRows"></div><div class="row"><button id="addTimer" class="primary">+ Додати повідомлення</button><button id="restoreTimers">Початкові шаблони</button></div></section></div><div class="pane stack" data-pane="progress" hidden><section class="panel"><h2>Модуль відсотків</h2><label class="check"><input type="checkbox" id="progressEnabled">Розпізнавати запитання про проходження та рахувати статистику</label><p class="notice">Вимкнення модуля не видаляє історію.</p></section><div class="grid"><section class="panel"><h2>Налаштування лічильника</h2><div class="fields"><div><label for="baseline">Початкове число</label><input id="baseline" type="number" min="0" max="1000000000"></div><div><label for="cooldown">Cooldown на користувача, с</label><input id="cooldown" type="number" min="0" max="3600"></div><div><label for="min">Мінімальний %</label><input id="min" type="number" min="0" max="100"></div><div><label for="max">Максимальний %</label><input id="max" type="number" min="0" max="100"></div></div><p class="notice">Початкове число додається до унікальних і загальних запитань. Наприклад, 163 + нові користувачі. Старі автори невідомі й не потрапляють у топ. Повтори рахуються навіть під час cooldown.</p></section><section class="panel"><h2>Тригери та відповіді</h2><label for="patterns">Регулярні вирази — один на рядок, без /…/</label><textarea id="patterns" rows="8" spellcheck="false"></textarea><label for="replies">Варіанти відповідей — один на рядок</label><textarea id="replies" rows="9" spellcheck="false"></textarea><p class="notice">Змінні: {user}, {progress}, {remaining}, {unique}, {total}, {repeats}, {count}.</p><label for="suffix">Фраза наприкінці</label><input id="suffix"><div class="row"><button id="defaults">Стандартні шаблони</button></div><label for="testText">Тест без надсилання в Twitch</label><input id="testText" value="скільки %?"><div class="row"><button id="preview">Перевірити відповідь</button></div><div id="previewResult" class="result" aria-live="polite">Тут з’явиться результат тесту.</div><p class="notice">Щоб застосувати зміни, натисни «Зберегти налаштування» у верхній панелі.</p></section></div></div><div class="pane stack" data-pane="stats" hidden><section class="panel"><h2>Топ-5 користувачів</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Користувач</th><th>Запитань</th></tr></thead><tbody id="top"></tbody></table></div><p class="notice">Унікальність за Twitch User ID, спільна статистика для всіх каналів.</p><div class="row"><button id="export">Експорт JSON</button><button id="import">Імпорт JSON</button><button class="danger" id="reset">Скинути</button><input type="file" id="file" accept=".json,application/json" hidden></div></section><section class="panel wide"><h2>Історія запитань</h2><p class="hint" id="historyCount"></p><div class="tablewrap"><table><thead><tr><th>Дата</th><th>Канал</th><th>Користувач</th><th>Повідомлення</th></tr></thead><tbody id="history"></tbody></table></div><p class="notice">Дані зберігаються в браузері. Експорт робить резервну копію повної історії. Не публікуй історію без потреби.</p></section></div><div class="pane stack" data-pane="logs" hidden><section class="panel"><div class="row" style="justify-content:space-between;margin:0 0 10px"><h2 style="margin:0">Live Logs</h2><button id="clearLogs">Очистити</button></div><div id="logs" role="log" aria-label="Журнал бота"></div><p class="notice">Журнал не містить токенів. Показує останні 180 подій.</p></section></div><footer>Hunt3RsBOT · <a href="https://github.com/Hunt3RSH/Hunt3RsBOT" rel="noreferrer">GitHub</a> · Неофіційний застосунок Twitch</footer></main>
 <script>(function browserApp() {
   "use strict";
   const CLIENT_ID="8ltbdno68oe1b9v96lm7w798igi70c";
   const SCOPES=["chat:read","chat:edit"];
   const KEY="hunt3rsbot-browser-v1";
   const $=id=>document.getElementById(id);
+  const featureDefaults={"progressEnabled":true,"statsCommands":true,"custom":[{"command":"!github","response":"https://github.com/Hunt3RSH","enabled":false},{"command":"!дс","response":"посилання на мій діскорд сервер https://discord.gg/CSMdbPCHXf","enabled":false},{"command":"!інста","response":"свіжі фотки, мого не свіжого інстаграму https://www.instagram.com/hunt3r_npc","enabled":false},{"command":"!ланки","response":"виробничі ланки ферми https://clan.cloudflare.steamstatic.com/images//45074709/c62569da04ae0daaaecbd810dec8255186bf39b1.jpg","enabled":false},{"command":"!підтримка","response":"MONAпідтримка: підтримати стрімера https://send.monobank.ua/jar/8GgAujGTyF","enabled":false},{"command":"!стім","response":"посилання на мій стім https://steamcommunity.com/id/Hunt3R_wise/","enabled":false},{"command":"!трейд","response":"","enabled":false},{"command":"!dpi","response":"DPI: 800","enabled":false},{"command":"!x","response":"тут я пишу інколи якісь пости https://x.com/Hunt3R__DEV","enabled":false}],"builtins":{"!любов":false,"!розмір":false,"!розумник":false,"!addicted":false,"!хто":false,"!пиво":false,"!напій":false},"autoY":false,"autoDa":false,"autoYText":"Привіт, @{user}, що за невідомий символ 'Ы' у твоєму повідомленні? Може, це зашифроване послання? Ти точно хочеш, щоб ми зрозуміли?","autoDaText":"Попався @{user}, Ого, ти сказав 'да'? Я навіть не знаю, як з цим жити. 😱 Будь ласка, обирай слова мудріше, щоб не впасти в гріх!","raidEnabled":false,"raidText":"🎉 Великий рейд від @{raider} з {viewers} глядачами! 🥳 Завітайте на https://twitch.tv/{raider} та підпишіться!","timerEnabled":false,"timerMinutes":10,"timerChannel":"","timers":[{"response":"💡 Не забувайте пити воду під час перегляду стріму!","enabled":true},{"response":"🔥 Підписуйтесь на канал, щоб не пропустити нові стріми!","enabled":true},{"response":"Завітайте на мій сайт! 🎮 Інфа про мене, девайси, команди бота та загальний чат — усе тут! https://hunt3rsh.github.io/streamer-hunt3r/","enabled":true},{"response":"💬 Ставте свої запитання в чаті — стрімер готовий відповісти!","enabled":true},{"response":"🎮 Підтримайте стрімера, використовуючи команду !підтримка","enabled":true},{"response":"📢 Приєднуйтесь до нашого Discord: https://discord.gg/CSMdbPCHXf","enabled":true},{"response":"🎥 Запросіть друзів на стрім, чим нас більше — тим цікавіше!","enabled":true},{"response":"😊 Залишайте ваші коментарі та думки у чаті — це допомагає стрімеру!","enabled":true}]};
+  const builtinLabels={"!любов":"Випадкова сумісність","!розмір":"Випадкове число 1–50 см","!розумник":"Порада або жарт","!addicted":"Рівень геймера","!хто":"Випадковий персонаж","!пиво":"Випадкове привітання","!напій":"Випадковий напій"};
+  const copyJSON=x=>JSON.parse(JSON.stringify(x));
+  const builtinNames=Object.keys(builtinLabels);
+  const reservedCommands=new Set([...builtinNames,"!прогрес","!progress","!відсотки","!статистика","!stats","!топвідсотків","!top"]);
+  const flagFields=["progressEnabled","statsCommands","autoY","autoDa","raidEnabled","timerEnabled"];
+  const valueFields=["autoYText","autoDaText","raidText","timerMinutes","timerChannel"];
   const defaultConfig={
+    features:copyJSON(featureDefaults),
     channels:"",
     baseline:0,min:1,max:100,cooldown:30,
     suffix:"а якщо дійсно цікаво, читай закріплене",
@@ -76,12 +77,84 @@
       "@{user}, {progress}%, наступному скажу інше."
     ]
   };
-  let data={version:1,config:structuredClone(defaultConfig),history:[]};
+  let data={version:1,config:copyJSON(defaultConfig),history:[]};
   let users=new Map(),seen=new Set(),patterns=[];
   let socket=null,active=false,starting=false,ready=false,joined=new Set(),reconnectTimer=null,joinTimers=[],connectTimer=null,joinTimeout=null,retry=0;
   let accessToken="",refreshToken="",identity=null,expiresAt=0,validating=false,authEpoch=0,sessionTimer=null;
   let sendTimes=[],lastReply=new Map(),channels=[],storageOK=true,storageLock=null;
   const encoder=new TextEncoder();
+  let timerDue=0,timerIndex=0;
+  const pick=items=>items[Math.floor(Math.random()*items.length)];
+  const roll=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+  function interpolate(template,vars){return template.replace(/\{([a-z]+)\}/g,(match,k)=>Object.prototype.hasOwnProperty.call(vars,k)?String(vars[k]):match);}
+  function validateText(value,label,allowEmpty=false){
+    if(typeof value!=="string"||value.length>500||/[\r\n\0]/.test(value)||(!allowEmpty&&!value.trim()))throw Error(label+": введи текст до 500 символів в одному рядку.");
+    return value.trim();
+  }
+  function compileFeatures(raw,configuredChannels){
+    const f={...copyJSON(featureDefaults),...(raw||{})};
+    for(const k of flagFields)if(typeof f[k]!=="boolean")throw Error("Некоректний перемикач: "+k);
+    if(!Array.isArray(f.custom)||f.custom.length>100)throw Error("До 100 власних команд.");
+    const used=new Set(reservedCommands);
+    const custom=f.custom.map(row=>{
+      if(!row||typeof row.enabled!=="boolean")throw Error("Некоректна команда.");
+      const command=String(row.command||"").trim().toLowerCase();
+      if(!/^![\p{L}\p{N}_-]{1,35}$/u.test(command)||used.has(command))throw Error("Некоректна або дубльована команда: "+command);
+      used.add(command);return {command,response:validateText(row.response,command,!row.enabled),enabled:row.enabled};
+    });
+    const builtins=Object.fromEntries(builtinNames.map(name=>[name,f.builtins?.[name]===true]));
+    if(!Array.isArray(f.timers)||f.timers.length>100)throw Error("До 100 повідомлень таймера.");
+    const timers=f.timers.map(row=>{
+      if(!row||typeof row.enabled!=="boolean")throw Error("Некоректний запис таймера.");
+      return {response:validateText(row.response,"Таймер",!row.enabled),enabled:row.enabled};
+    });
+    const timerChannel=String(f.timerChannel||"").trim().toLowerCase().replace(/^#/,"");
+    if(timerChannel&&!/^[a-z0-9_]{1,25}$/.test(timerChannel))throw Error("Некоректний логін каналу таймерів.");
+    if(f.timerEnabled&&(!parseChannels(configuredChannels).includes(timerChannel)||!timers.some(t=>t.enabled)))throw Error("Для таймерів вкажи підключений канал і активне повідомлення.");
+    return {...Object.fromEntries(flagFields.map(k=>[k,f[k]])),custom,builtins,timers,timerChannel,
+      timerMinutes:int(f.timerMinutes,1,1440,"Інтервал: від 1 до 1440 хвилин."),
+      autoYText:validateText(f.autoYText,"Реакція на Ы",!f.autoY),autoDaText:validateText(f.autoDaText,"Реакція на да",!f.autoDa),raidText:validateText(f.raidText,"Привітання рейду",!f.raidEnabled)};
+  }
+  function builtinReply(command,u,args){
+    if(command==="!любов"){
+      const t=(args[0]||"").replace(/^@/,"");
+      if(!/^[a-z0-9_]{1,25}$/i.test(t)||t.toLowerCase()===u.toLowerCase())return "@"+u+", вкажіть ім'я іншого користувача! Наприклад: !любов @Streamer";
+      return "@"+u+" та @"+t+" підходять на "+roll(1,100)+"% 💕";
+    }
+    if(command==="!розмір"){
+      const n=roll(1,50);
+      return (n<=15?"😅 Ну що, "+u+", головне не розмір, а харизма! ":n<=35?"👌 "+u+", цілком гідний результат! Тримайся впевнено ":"🔥 "+u+", ну це вже рекорд! Вражаючі показники ")+n+" см"+(n>35?" 💪":"");
+    }
+    if(command==="!розумник")return pick(pick([[u+", пий більше води! 💧","Якщо хочеш змін, почни з себе, "+u+"! ✨","Твій день буде успішним, "+u+", якщо почнеш із посмішки! 😊"],[u+", не забудь: ти геній, тільки ніхто цього не помітив! 🤔",u+", не намагайся бути ідеальним — це вже моє місце 😎"]]));
+    if(command==="!addicted")return u+", ти "+pick(["🎮 Casual Gamer – граєш для фану, але не фанатієш.","🕹️ Enthusiast – граєш регулярно, любиш змагатися.","🔥 Hardcore – ти живеш іграми, кожен день – це новий челендж!","💀 No-Life Mode – ти буквально дихаєш іграми, чи ти взагалі виходиш з дому? 😆"]);
+    if(command==="!хто")return pick(["Ти сам, @"+u,"Модератор чату","Кіт на клавіатурі","Рандомний незнайомець","Автор стріму"])+" — "+pick(["найрозумніший у чаті!","трохи запізнився на вечірку, але все ще крутий!","справжній гуру геймінгу!"]);
+    if(command==="!пиво")return pick(["🍺 @"+u+", це твоє пиво. Насолоджуйся!","🥳 Ось твоє пиво, @"+u+"! Випий за перемогу!","🍻 Пиво для @"+u+". Тепер вечір точно буде вдалим!"]);
+    if(command==="!напій")return "@"+u+", ось ваш випадковий напій: "+pick(["Чашка ароматної кави ☕","Охолоджений лимонад 🍋","Чай із бергамотом 🍵","Склянка свіжовичавленого апельсинового соку 🍊","Кубок гарячого шоколаду 🍫","Холодний молочний коктейль 🥛","Енергетичний напій для бадьорості ⚡","Свіжа вода з м'ятою 💧","Піна-колада (безалкогольна версія) 🍹","Домашній узвар 🍎","Холодне пиво 🍺"]);
+    return null;
+  }
+  function featureReply(message,u,f,channel){
+    const parts=message.trim().split(/\s+/),command=(parts.shift()||"").toLowerCase();
+    if(command.startsWith("!")){
+      const custom=f.custom.find(c=>c.enabled&&c.command===command);
+      if(custom)return interpolate(custom.response,{user:u,channel,target:parts[0]||""});
+      if(f.builtins[command]===true)return builtinReply(command,u,parts);
+      return null;
+    }
+    if(f.autoY&&/[ы]/iu.test(message))return interpolate(f.autoYText,{user:u,channel});
+    if(f.autoDa&&normalizeMessage(message).split(/\s+/).includes("да"))return interpolate(f.autoDaText,{user:u,channel});
+    return null;
+  }
+  function resetTimer(){timerIndex=0;timerDue=Date.now()+data.config.features.timerMinutes*60000;}
+  function tickTimer(){
+    const f=data.config.features;
+    if(!active||!ready||!f.timerEnabled||!joined.has(f.timerChannel)||Date.now()<timerDue)return;
+    const list=f.timers.filter(t=>t.enabled);
+    if(!list.length)return;
+    if(say(f.timerChannel,interpolate(list[timerIndex%list.length].response,{channel:f.timerChannel}))){
+      timerIndex=(timerIndex+1)%list.length;timerDue=Date.now()+f.timerMinutes*60000;
+    }else timerDue=Date.now()+5000;
+  }
+
   function log(message,kind="info"){
     const el=document.createElement("div");el.className="log "+kind;
     el.textContent=new Date().toLocaleTimeString("uk-UA")+"  "+message;
@@ -138,7 +211,8 @@
       max:int(c.max,0,100,"Максимум: від 0 до 100."),
       cooldown:int(c.cooldown,0,3600,"Cooldown: від 0 до 3600 секунд."),
       suffix:String(c.suffix??"").trim(),
-      patterns:c.patterns,replies:c.replies
+      patterns:c.patterns,replies:c.replies,
+      features:compileFeatures(c.features,c.channels)
     };
     if(out.min>out.max)throw Error("Мінімум не може бути більшим за максимум.");
     for(const field of ["patterns","replies"]){
@@ -180,15 +254,56 @@
     if(!data.history.length)textRow($("history"),["—","—","—","Історія порожня"]);
     $("historyCount").textContent=data.history.length+" збережених записів · останні 30 на екрані";
   }
+
+  function addEditorRow(container,row,isCommand){
+    const item=document.createElement("div");item.className="editor-row"+(isCommand?" command-row":"");
+    const field=(value,placeholder,role)=>{const el=document.createElement("input");el.value=value;el.placeholder=placeholder;el.dataset.field=role;el.setAttribute("aria-label",placeholder);return el;};
+    const enabled=document.createElement("input");enabled.type="checkbox";enabled.checked=row.enabled;enabled.dataset.field="enabled";enabled.setAttribute("aria-label","Активно");
+    if(isCommand)item.append(field(row.command,"!команда","command"));
+    item.append(field(row.response,isCommand?"Текст відповіді":"Текст повідомлення","response"),enabled);
+    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Видалити";del.onclick=()=>item.remove();item.append(del);
+    $(container).append(item);
+  }
+  function readRows(container,isCommand){
+    return Array.from($(container).children).map(item=>({
+      ...(isCommand?{command:item.querySelector('[data-field="command"]').value}:{}),
+      response:item.querySelector('[data-field="response"]').value,
+      enabled:item.querySelector('[data-field="enabled"]').checked
+    }));
+  }
+  function fillFeatures(f){
+    for(const k of flagFields)$(k).checked=f[k];
+    for(const k of valueFields)$(k).value=f[k];
+    $("commandRows").replaceChildren();f.custom.forEach(row=>addEditorRow("commandRows",row,true));
+    $("timerRows").replaceChildren();f.timers.forEach(row=>addEditorRow("timerRows",row,false));
+    $("builtinRows").replaceChildren();
+    for(const name of builtinNames){
+      const label=document.createElement("label");label.className="check builtin";
+      const input=document.createElement("input");input.type="checkbox";input.checked=f.builtins[name];input.dataset.command=name;
+      const copy=document.createElement("span");const strong=document.createElement("strong");strong.textContent=name;copy.append(strong,document.createTextNode(" — "+builtinLabels[name]));label.append(input,copy);$("builtinRows").append(label);
+    }
+  }
+  function readFeatures(){
+    const f={custom:readRows("commandRows",true),timers:readRows("timerRows",false),builtins:{}};
+    for(const k of flagFields)f[k]=$(k).checked;
+    for(const k of valueFields)f[k]=$(k).value;
+    for(const input of $("builtinRows").querySelectorAll("input"))f.builtins[input.dataset.command]=input.checked;
+    return f;
+  }
   function fill(){
     const c=data.config;
     for(const k of ["channels","baseline","min","max","cooldown","suffix"])$(k).value=c[k];
-    $("patterns").value=c.patterns.join("\n");$("replies").value=c.replies.join("\n");
+    $("patterns").value=c.patterns.join("\n");$("replies").value=c.replies.join("\n");fillFeatures(c.features);
   }
   function saveConfig(){
     const c={};for(const k of ["channels","baseline","min","max","cooldown","suffix"])c[k]=$(k).value;
     for(const k of ["patterns","replies"])c[k]=$(k).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-    const checked=compileConfig(c);const next={...data,config:checked.config};persist(next);data=next;patterns=checked.regex;render();log("Налаштування збережено.","ok");
+    c.features=readFeatures();
+    const timerSignature=f=>JSON.stringify([f.timerEnabled,f.timerChannel,f.timerMinutes,f.timers]);
+    const oldTimer=timerSignature(data.config.features);
+    const checked=compileConfig(c);const next={...data,config:checked.config};persist(next);data=next;patterns=checked.regex;
+    if(oldTimer!==timerSignature(data.config.features))resetTimer();
+    render();$("saveStatus").textContent="Збережено о "+new Date().toLocaleTimeString("uk-UA");log("Налаштування збережено.","ok");
   }
   function addQuestion(h){
     if(seen.has(h.id))return null;
@@ -253,6 +368,15 @@
     if(m.command==="ROOMSTATE"){markJoined(channel,"ROOMSTATE");return;}
     if(m.command==="USERSTATE"){markJoined(channel,"USERSTATE");return;}
     if(m.command==="PART"&&login===identity?.login){joined.delete(channel);status(joined.size?"У мережі":"Немає каналів",joined.size?"online":"idle");return;}
+    if(m.command==="USERNOTICE"&&channels.includes(channel)){
+      const f=data.config.features;
+      if(f.raidEnabled&&m.tags["msg-id"]==="raid"){
+        markJoined(channel,"USERNOTICE");
+        const raider=m.tags["msg-param-login"]||"",viewers=m.tags["msg-param-viewerCount"]||"0";
+        if(/^[a-z0-9_]{1,25}$/i.test(raider)&&/^\d+$/.test(viewers))say(channel,interpolate(f.raidText,{raider,viewers,channel}));
+      }
+      return;
+    }
     if(m.command!=="PRIVMSG"||!channels.includes(channel))return;
     markJoined(channel,"PRIVMSG");
     if(login===identity?.login||m.tags["user-id"]===identity?.user_id){
@@ -261,9 +385,12 @@
     }
     const message=m.tail,normalized=normalizeMessage(message);
     if($("debugChat").checked)log("CHAT #"+channel+" @"+login+": "+message,"info");
-    if(["!статистика","!stats"].includes(normalized)){const s=getStats();say(channel,"Брачо, унікальних: "+s.unique+" | запитань: "+s.total+" | повторних: "+s.repeats+". Завтра фінал. glorp");return;}
-    if(["!топвідсотків","!top"].includes(normalized)){const s=getStats();say(channel,s.top.length?"Топ-5: "+s.top.map((u,i)=>(i+1)+". "+u.username+" — "+u.count).join(" | "):"Поки немає запитань.");return;}
-    if(!patterns.some(p=>p.test(normalized)))return;
+    const features=data.config.features;
+    if(features.statsCommands&&["!статистика","!stats"].includes(normalized)){const s=getStats();say(channel,"Брачо, унікальних: "+s.unique+" | запитань: "+s.total+" | повторних: "+s.repeats+". Завтра фінал. glorp");return;}
+    if(features.statsCommands&&["!топвідсотків","!top"].includes(normalized)){const s=getStats();say(channel,s.top.length?"Топ-5: "+s.top.map((u,i)=>(i+1)+". "+u.username+" — "+u.count).join(" | "):"Поки немає запитань.");return;}
+    const extra=featureReply(message,login,features,channel);
+    if(extra!==null){say(channel,extra);return;}
+    if(!features.progressEnabled||!patterns.some(p=>p.test(normalized)))return;
     if(!m.tags.id||!/^\d+$/.test(m.tags["user-id"]||"")||!/^[a-z0-9_]{1,25}$/.test(login)){log("Пропущено повідомлення без Twitch ID.","warn");return;}
     let result;
     try{result=addQuestion({id:m.tags.id,userId:m.tags["user-id"],username:login,channel,message,at:new Date().toISOString()});}
@@ -303,7 +430,7 @@
         const acquired=await new Promise((resolve,reject)=>{navigator.locks.request(KEY,{ifAvailable:true},lock=>{if(!lock){resolve(false);return;}return new Promise(release=>{storageLock=release;resolve(true);});}).catch(reject);});
         if(!acquired)throw Error("Бот уже працює в іншій вкладці.");
       }
-      active=true;starting=false;retry=0;status("Перевірка токена…","busy");await validateSession();if(active)connect();
+      active=true;starting=false;retry=0;resetTimer();status("Перевірка токена…","busy");await validateSession();if(active)connect();
     }catch(e){stop();log(e.message,"error");}
   }
   function randomBase64(){return base64url(crypto.getRandomValues(new Uint8Array(32)));}
@@ -403,7 +530,23 @@
       $("diagnostic").dataset.kind="info";
     }
   });
-  $("save").onclick=handler(saveConfig);
+  $("save").onclick=handler(()=>{try{saveConfig();}catch(e){$("saveStatus").textContent=e.message;throw e;}});
+  $("addCommand").onclick=()=>addEditorRow("commandRows",{command:"",response:"",enabled:false},true);
+  $("addTimer").onclick=()=>addEditorRow("timerRows",{response:"",enabled:false},false);
+  $("restoreCommands").onclick=()=>{if(confirm("Замінити список власних команд початковими шаблонами?")){$("commandRows").replaceChildren();featureDefaults.custom.forEach(row=>addEditorRow("commandRows",row,true));}};
+  $("restoreTimers").onclick=()=>{if(confirm("Замінити список таймерів початковими повідомленнями?")){$("timerRows").replaceChildren();featureDefaults.timers.forEach(row=>addEditorRow("timerRows",row,false));}};
+  $("commandPreview").onclick=handler(()=>{
+    const f=compileFeatures(readFeatures(),$("channels").value);
+    const value=featureReply($("commandTest").value,"viewer",f,"test_channel");
+    $("commandResult").textContent=value||"Немає активної команди або реакції.";
+  });
+  for(const button of document.querySelectorAll("[data-tab]")){
+    button.addEventListener("click",()=>{
+      for(const b of document.querySelectorAll("[data-tab]")){b.classList.toggle("selected",b===button);b.setAttribute("aria-pressed",String(b===button));}
+      for(const pane of document.querySelectorAll("[data-pane]"))pane.hidden=pane.dataset.pane!==button.dataset.tab;
+    });
+  }
+  setInterval(tickTimer,1000);
   $("defaults").onclick=()=>{ $("patterns").value=defaultConfig.patterns.join("\n");$("replies").value=defaultConfig.replies.join("\n");$("suffix").value=defaultConfig.suffix;log("Стандартні шаблони відновлено. Натисни «Зберегти»."); };
   $("preview").onclick=handler(()=>{const checked=compileConfig({...data.config,patterns:$("patterns").value.split(/\r?\n/).filter(x=>x.trim()),replies:$("replies").value.split(/\r?\n/).filter(x=>x.trim()),suffix:$("suffix").value,min:$("min").value,max:$("max").value});const msg=$("testText").value;const match=checked.regex.some(p=>p.test(normalizeMessage(msg)));if(!match){$("previewResult").textContent="Тригер не розпізнано.";return;}const c=checked.config,p=Math.floor(Math.random()*(c.max-c.min+1))+c.min,s=getStats(),v={user:"viewer",progress:p,remaining:100-p,unique:s.unique,total:s.total,repeats:s.repeats,count:1};$("previewResult").textContent=c.replies[Math.floor(Math.random()*c.replies.length)].replace(/\{(user|progress|remaining|unique|total|repeats|count)\}/g,(_,k)=>v[k])+(c.suffix?" "+c.suffix:"");});
   $("export").onclick=download;$("import").onclick=()=>$("file").click();$("file").onchange=handler(async e=>{try{await importFile(e.target.files[0]);}finally{e.target.value="";}});
